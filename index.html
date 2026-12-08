@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#121212" />
+    <title>Poker Board & Equity</title>
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>Poker Trainer</h1>
+        <p id="stage-label">Presiona para repartir el Flop o elige tu mano</p>
+      </header>
+
+      <div class="workspace">
+        <!-- Columna Principal: Mesa y Controles -->
+        <div class="main-col">
+          <main class="table">
+            <div id="board" class="board"></div>
+          </main>
+
+          <section class="controls">
+            <button id="btn-flop" class="btn primary">Generar Flop</button>
+            <button id="btn-turn" class="btn primary" disabled>
+              Generar Turn
+            </button>
+            <button id="btn-river" class="btn primary" disabled>
+              Generar River
+            </button>
+            <button id="btn-reset" class="btn danger" disabled>
+              Limpiar / Reiniciar
+            </button>
+          </section>
+        </div>
+
+        <!-- Panel Lateral: Mi Mano y Equity -->
+        <aside class="hero-panel">
+          <h2>Mi Mano</h2>
+          <div id="hero-cards" class="hero-cards"></div>
+          <div id="hero-label" class="hero-label">Sin seleccionar</div>
+
+          <div class="equity-box">
+            <span class="equity-title">Equity (vs Random)</span>
+            <span id="equity-value" class="equity-value">--%</span>
+          </div>
+
+          <button id="btn-open-matrix" class="btn secondary">
+            Seleccionar Mano
+          </button>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Modal de la Matriz 13x13 -->
+    <div id="matrix-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Selecciona tu mano</h3>
+          <button id="btn-close-matrix" class="close-btn">&times;</button>
+        </div>
+        <div id="hand-matrix" class="hand-matrix"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
